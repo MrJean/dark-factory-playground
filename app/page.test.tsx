@@ -61,4 +61,42 @@ describe("Home", () => {
     expect(heading).toMatch(/color:\s*#fff/);
     expect(heading).toMatch(/text-align:\s*center/);
   });
+
+  it("shows a Projects section with the Dark Factory entry", () => {
+    render(<Home />);
+    const main = screen.getByRole("main");
+    const projects = screen.getByRole("region", { name: "Projects" });
+    expect(main.contains(projects)).toBe(true);
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Projects" }),
+    ).toBeTruthy();
+
+    const title = screen.getByRole("heading", {
+      level: 3,
+      name: "Dark Factory",
+    });
+    expect(projects.contains(title)).toBe(true);
+
+    const description = screen.getByText(/A live, animated view/);
+    expect(description.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      "A live, animated view of my autonomous software factory, where AI agents triage, build, review, test and deploy tickets on GitHub.",
+    );
+    expect(projects.contains(description)).toBe(true);
+  });
+
+  it("links to the Dark Factory viewer in the same tab", () => {
+    render(<Home />);
+    const link = screen.getByRole("link", { name: "View the factory" });
+    expect(link.getAttribute("href")).toBe(
+      "https://mrjean.github.io/dark-factory-view/",
+    );
+    expect(link.hasAttribute("target")).toBe(false);
+    expect(
+      screen.getByRole("region", { name: "Projects" }).contains(link),
+    ).toBe(true);
+  });
+
+  it("stacks the heading and projects vertically in main", () => {
+    expect(rule(".main")).toMatch(/flex-direction:\s*column/);
+  });
 });
