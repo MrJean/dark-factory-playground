@@ -18,6 +18,8 @@
 .main {
   box-sizing: border-box;
   display: flex;
+  flex-direction: column;
+  gap: 3rem;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -38,6 +40,50 @@
   text-align: center;
   text-wrap: balance;
   overflow-wrap: break-word;
+}
+
+.projects {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  text-align: center;
+}
+
+.projectsHeading {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.projectList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 0.75rem;
+  overflow-wrap: break-word;
+}
+
+.projectTitle {
+  margin: 0 0 0.5rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.projectDescription {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .footer {
